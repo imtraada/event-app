@@ -18,7 +18,7 @@ func CreateEvent(context *gin.Context) {
 		return
 	}
 
-	event.Userid = 1
+	event.UserID = 1
 
 	config.DB.Create(&event)
 	context.JSON(http.StatusCreated, gin.H{

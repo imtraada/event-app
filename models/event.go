@@ -11,6 +11,7 @@ type Event struct {
 	Name        string    `json:"name" binding: "required"`
 	Description string    `json:"description" binding: "required"`
 	Location    string    `json:"location" binding: "required"`
-	Userid      int       `json:"userid"`
+	UserID      int       `json:"user_id"`
+	User        User      `gorm:"foreignKey:UserID" json:"-"`
 	Datetime    time.Time `json:"datetime" binding: "required"`
 }
