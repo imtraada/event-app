@@ -1,14 +1,15 @@
 package models
 
-import "time"
+import (
+	"gorm.io/gorm"
+)
 
 type Event struct {
-	Id          int
-	Name        string `binding: "required"`
-	Description string `binding: "required"`
-	Location    string `binding: "required"`
-	DateTime    time.Time
-	Userid      int
+	gorm.Model
+	Name        string `json:"name" binding: "required"`
+	Description string `json:"description" binding: "required"`
+	Location    string `json:"location" binding: "required"`
+	Userid      int    `json:"userid"`
 }
 
 var events []Event = []Event{}

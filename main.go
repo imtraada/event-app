@@ -1,14 +1,25 @@
 package main
 
 import (
+	"log"
 	"net/http"
-	"time"
 
+	"example.com/events-app/config"
 	"example.com/events-app/models"
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 )
 
 func main() {
+
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("error loading .env file")
+	}
+
+	// connect to database
+	config.ConnectDB()
+
 	server := gin.Default()
 
 	// route
@@ -42,12 +53,8 @@ func CreateEvent(context *gin.Context) {
 		return
 	}
 
-	tm := time.Now()
-
 	// data dummy
-	event.Id = 1
 	event.Userid = 1
-	event.DateTime = tm
 
 	// save inputan
 	event.Save()
