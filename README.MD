@@ -12,3 +12,7 @@ struktur register =
     2. hash password (enkripsi)
     3. create data
     4. response success
+
+
+
+refactory crud event
