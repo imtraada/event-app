@@ -5,6 +5,7 @@ import (
 
 	"example.com/events-app/config"
 	"example.com/events-app/controllers"
+	"example.com/events-app/middleware"
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 )
@@ -32,6 +33,12 @@ func main() {
 
 		api.POST("/auth/register", controllers.RegisterUser)
 		api.POST("/auth/login", controllers.LoginUser)
+
+		protected := api.Group("/")
+		protected.Use(middleware.RequiredAuth())
+		{
+			protected.GET("/auth/me", controllers.GetCurrentUser)
+		}
 	}
 
 	server.Run(":8080")
